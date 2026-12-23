@@ -236,6 +236,85 @@ class FullHeightModeTests(unittest.TestCase):
             # Deliberately keep the stock full-height row array untouched.
             self.assertNotIn(("u16", M.SCR_6K_ROWS4_VA), vals)
 
+    def test_scaled_mode_separates_crop_from_output(self):
+        ops, q, p06, p09 = self._compile("cs4k_full_65", False)
+        r = lambda va: _read_after(p06, p09, va, "<I")
+        self.assertEqual((r(M.ISP_CROP_BLK6_3_2_VA), r(M.ISP_CROP_BLK6_3_2_VA + 4)), (4768, 3968))
+        for w_va, h_va in ((E.P06_6K_WIDTH_A_VA, E.P06_6K_HEIGHT_A_VA),
+                           (E.P06_6K_WIDTH_B_VA, E.P06_6K_HEIGHT_B_VA)):
+            self.assertEqual((r(w_va), r(h_va)), (M._enc_movz(0, 3840), M._enc_movz(0, 3200)))
+        for dva, _slices in M.OG6K_24_25_30P_DESCS:
+            self.assertEqual((r(dva + 4), r(dva + 8)), (3840, 3200))
+            self.assertEqual((r(dva + 0x40), r(dva + 0x48), r(dva + 0x4C)), (100, 100, 240 * 100))
+        eva, rva, wva = M.TILE_6KOG_2T_4R
+        self.assertEqual([r(wva + i) for i in (0, 4, 8, 12)], [1920, 3200, 1920, 3200])
+        self.assertEqual([r(rva + i) for i in (0x18, 0x1C, 0x20, 0x24, 0x38, 0x40, 0x44, 0x48, 0x4C)],
+                         [1920, 3200, 3840, 3200, 1920, 1920, 3200, 3840, 3200])
+        self.assertEqual(_read(p06, M.P06_BASE, eva, "<Q"), M.SCR_4K_COLS_VA)
+        self.assertEqual(_read(p06, M.P06_BASE, eva + 8, "<Q"), M.SCR_6K_ROWS4_VA)
+        vals = {va: val for kind, va, val, _exp in ops if kind == "u16"}
+        self.assertEqual([vals[M.SCR_4K_COLS_VA + 2 * i] for i in range(3)], [2, 60, 0])
+        rows = [vals[M.SCR_6K_ROWS4_VA + 2 * i] for i in range(5)]
+        self.assertEqual(rows, [4, 25, 25, 25, 0])          # the 4th row is implied
+        self.assertEqual(4 * 25 * 32, 3200)
+        self.assertEqual(sum(1 for row in q if row[3]), 3)
+
+    def test_48p_modes(self):
+        for name, w, h, w0, level in (("cs3k_full_65_48p", 3072, 2560, 1536, None),
+                                      ("cs4k_full_65_48p", 3840, 3200, 1920, 60)):
+            with self.subTest(name=name):
+                ops, q, p06, p09 = self._compile(name, False)
+                r = lambda va: _read_after(p06, p09, va, "<I")
+                for slot in M.LUT_SLOTS_APSC_4K60:
+                    self.assertEqual(r(M.LUT_DRV_BASE + 4 * slot), 0x0B)
+                # Timing: the row lookup must find (0x0B, 4795) -> scratch block.
+                row = E.TIMING_ROW_DRV2_4795_VA
+                self.assertEqual((r(row), r(row + 4)), (0x0B, 4795))
+                self.assertEqual(_read(p06, M.P06_BASE, row + 8, "<Q"), E.SCR_TIM_FULL48_VA)
+                vals = {va: val for _kind, va, val, _exp in ops}
+                t = [vals[E.SCR_TIM_FULL48_VA + 4 * i] for i in range(10)]
+                hmax, vmax, ws5 = t[2] & 0xFFFF, t[3], t[5]
+                self.assertEqual(t[2] >> 16, hmax)
+                self.assertAlmostEqual(t[0] * 1000 / (hmax * vmax), 48000 / 1001, places=3)
+                self.assertGreaterEqual(hmax, 350)
+                self.assertGreaterEqual(vmax, 4116)
+                self.assertLess(ws5, vmax - 4116)
+                self.assertEqual((vmax % 2, ws5 % 2), (0, 0))
+                for va in M.ISP_CROP_3KOG_APSC_VAS + M.ISP_CROP_FF_16_9_VAS:
+                    self.assertEqual((r(va), r(va + 4)), (4768, 3968))
+                self.assertEqual((r(0x11CA8E124), r(0x11CA8E12C)),
+                                 (M._enc_movz(0, w), M._enc_movz(0, h)))
+                self.assertEqual((r(M.VCL_3840_A_VA), r(M.VCL_2160_A_VA)),
+                                 (M._enc_movz(6, w), M._enc_movz(5, h)))
+                for dva, _slices in M.UHD4K_48_50_60P_DESCS:
+                    self.assertEqual((r(dva + 4), r(dva + 8)), (w, h))
+                    self.assertEqual(vals.get(dva + 0x18), level)
+                wva = M.TILE_4K_2T_4R[2]
+                self.assertEqual([r(wva + i) for i in (0, 4, 8, 12)], [w0, h, w - w0, h])
+                self.assertEqual(vals[M.SCR_4K_COLS_VA + 2], w0 // 32)
+                rows = [vals[M.SCR_4K_ROWS4_VA + 2 * i] for i in range(5)]
+                self.assertEqual(rows, [4] + [h // 128] * 3 + [0])
+                # Scratch blocks of this plan must not overlap.
+                scr = sorted((va, 2 if k == "u16" else 4, v) for k, va, v, _e in ops
+                             if M.SCR_CTU_BASE <= va < M.SCR_CTU_BASE + 0x1000)
+                seen = {}
+                for va, size, v in scr:
+                    for b in range(va, va + size):
+                        self.assertEqual(seen.setdefault(b, (va, v)), (va, v))
+                self.assertFalse(any(EEPROM_LO <= va <= EEPROM_HI for _k, va, _v, _e in ops))
+                # Undoing the plan must give back the untouched image.
+                stock = _build_synthetic(E.MODES[name]["build"](False), False)
+                _apply(p06, M.P06_BASE, q, use_stock=True)
+                _apply(p09, M.P09_BASE, q, use_stock=True)
+                self.assertEqual((p06, p09), stock)
+
+    def test_builder_rejects_bad_geometry(self):
+        for args, crop_w in (((5280, 3968, 2624, 2656), 0),   # seam defect
+                             ((3840, 3200, 1920, 1920), 0),   # not full height without a crop
+                             ((3840, 3200, 1920, 1920), 5952)):   # would be stretched
+            with self.assertRaises(ValueError):
+                E._build_fullheight_6k(*args, 1296, 1080, False, crop_w=crop_w)
+
     def test_live_view_aspect_reduction(self):
         for name, (_w, _h, _w0, _w1, _lw, _lh, aw, ah) in self.cases.items():
             with self.subTest(name=name):

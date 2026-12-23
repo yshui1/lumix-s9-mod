@@ -1,10 +1,11 @@
-# Full-height 4:3 / 6:5 prototype — 4:3 recorded at 23.98p, the rest **not camera-tested**
+# Full-height 4:3 / 6:5 prototype — 4:3 (23.98p), 6:5 (23.98p, 29.97p) and scaled 4K 6:5 (29.97p) recorded, the rest **not camera-tested**
 
 This folder accompanies `tools/mlmode_s9_fullheight_exp.py`. It is an
 experimental attempt to record **full-frame-height** crops at approximately 4:3
 or 6:5 without falling back to the stock APS-C 3328×2496 4:3 mode.
 
-Only 4:3 at 23.98p has recorded on a camera (see below). None of it is in the web activator,
+Only 4:3 at 23.98p, 6:5 at 23.98p / 29.97p and scaled 4K 6:5 at 29.97p have
+recorded on a camera, in clips of 16 seconds or less (see below). None of it is in the web activator,
 `mlmood.py`, or `data/verified_modes_manifest.json`.
 
 ## Candidate modes
@@ -13,8 +14,11 @@ Only 4:3 at 23.98p has recorded on a camera (see below). None of it is in the we
 | --- | --- | --- | --- | --- |
 | `cs6k_full_43` | 5280×3968 | 1.33065:1 (~4:3, 0.20% narrow) | 2688 + 2592 (84 + 81 × 32 px) | 165:124 → 1440×1080 |
 | `cs6k_full_65` | 4768×3968 | 1.20161:1 (~6:5, 0.13% wide) | 2400 + 2368 (75 + 74 × 32 px) | 149:124 → 1296×1080 |
+| `cs4k_full_65` | 3840×3200, scaled down from the 4768×3968 crop | 1.2:1 (6:5) | 1920 + 1920 (60 + 60 × 32 px) | 1296×1080 |
+| `cs3k_full_65_48p` | 3072×2560 @ 47.95p, scaled down from the 4768×3968 crop | 1.2:1 (6:5) | 1536 + 1536 (48 + 48 × 32 px) | 1296×1080 |
+| `cs4k_full_65_48p` | 3840×3200 @ 47.95p, scaled down from the 4768×3968 crop | 1.2:1 (6:5) | 1920 + 1920 (60 + 60 × 32 px) | 1296×1080 |
 
-Both keep the full 3968-row height of the stock 6K 3:2 Open Gate. 3968 is not
+The first two output the full 3968-row height of the stock 6K 3:2 Open Gate. 3968 is not
 divisible by 3 or 5, so exact 4:3 / 6:5 needs a non-integer width. The widths
 above are 32-pixel aligned candidates chosen for the existing 2-column CTU
 layout, not claimed exact ratios. (Exact 4:3 or 6:5 would need e.g. 5280×3960
@@ -33,11 +37,49 @@ or 4752×3960, losing 8 rows; that variant is not implemented.)
   works.** `P1037825.MOV` is HEVC Main 10 5280×3968, 276 frames (11.5 s), about
   192 Mbps, no decode errors, no strip or shift at x=2624 or x=2688 in 7 sampled
   frames. The viewfinder stays 3:2.
-- Not tested yet: 24/25/29.97p, longer clips, `cs6k_full_65`, `--with-lv`, and
+- **2026-12-23, `cs6k_full_65`, split 2400 + 2368, no Live View hooks: works.**
+  `P1037826.MOV` (23.98p, 264 frames, about 188 Mbps) and `P1037827.MOV` (29.97p,
+  315 frames, about 193 Mbps) are HEVC Main 10 4768×3968, no decode errors, no
+  strip or shift at x=2400 in 6 sampled frames each.
+- **2026-12-23, `cs4k_full_65`, 29.97p, no Live View hooks:** recorded and
+  stopped. `P1037828.MOV` is HEVC Main 10 3840×3200, 480 frames, about
+  192 Mbps, no decode errors, clean at the x=1920 tile boundary in 6 sampled
+  frames. Distant objects have the same relative size as in the 4768×3968 clip,
+  so the 6K path does scale down when crop and output differ.
+- **2026-12-23, `cs3k_full_65_48p`, 47.95p, no Live View hooks: fails, corrupt
+  picture.** It recorded and stopped, and `P1037829.MOV` decodes cleanly (HEVC
+  Main 10 3072×2560, 552 frames, 47.952p, framing correct). But the right edge is
+  a saturated strip from about x=2926–2953, black is lifted (0.1% luma 356
+  against 128) and horizontal edges have false colour.
+- Not tested yet: 4:3 at 29.97p, 24p and 25p, longer clips, `--with-lv`, and
   running together with the gyro logger (both use `0x11E5B6000`; the installer
   does not check for the logger, so clear it with a battery pull first).
 
+## 47.95p modes (failed)
+
+**Do not load these.** Both use hmax 455, and the picture from it is corrupt. The
+strip starts at sensor column 5210–5250 of 6104, so about 86% of each line arrives.
+If the missing part is only transfer time, a full line needs hmax of about 530,
+which limits a full-height 1×1 readout to about 44 fps. That is an estimate from
+one clip. Stock 47.95p at hmax 455 uses narrower readouts (4184 columns or fewer).
+The lifted black and false colour may have the same cause; that is not proven, and
+drv `0x0B` has not yet recorded a clean picture at any timing.
+
+Both use the 4K 48/50/60p menu path, like the 3K Open Gate modes, with the 11-bit
+full-height 1×1 sensor mode (drv `0x0B`) in the LUT slots. That sensor mode has no
+47.95p timing row, so the unused drv `0x02` row at `0x11E3F5920` is redirected to a
+new block: hmax 455, vmax 4400, ws5 260 = 47.952 fps.
+
+- **Select 47.95p only.** 50p and 48.00p have no timing row for this sensor mode,
+  and its stock 59.94p row is shorter than the full height.
+- `cs3k_full_65_48p` has fewer pixels than UHD, as every mode proven on this path
+  does.
+- `cs4k_full_65_48p` was not recorded. It has 48% more pixels than UHD. No proven mode on this path is
+  larger than UHD, and it is not known whether its frame buffers are big enough.
+
 ## What the prototype changes
+
+The 24/25/29.97p modes work as follows.
 
 It follows the verified `cs6k_25p` donor path in `tools/mlmode_s9.py`:
 
