@@ -72,6 +72,62 @@ A recording that starts during a write stops the writer; that clip is written ag
 - The IBIS timing in the JSONL is tuned to Gyroflow (Omni) 1.3.0. Another version may need a different value (`IBIS_LATE_US`).
 - FW 0210 only. `arm` checks model, firmware and the original bytes at every hook, and refuses otherwise.
 
+## To do: video modes not mapped yet
+
+A mode is mapped once its start delay, readout time and sensor crop have been measured. Until then use the `.GCSV` with IBIS off: a `.JSONL` with guessed values will not line up.
+
+**Stock modes**
+
+- [ ] 6K open gate 23.98p, 24p, 25p. Probably the same sensor readout as 29.97p, so start here
+- [ ] 4K UHD 24p, 25p, 29.97p. Probably the same readout as 23.98p
+- [ ] 4K UHD 47.95p, 50p, 59.94p (APS-C crop)
+- [ ] C4K, all frame rates
+- [ ] 3.3K 4:3 (APS-C)
+- [ ] Full HD, including 100p and 119.88p
+
+**Custom modes from this repository**
+
+- [ ] 3K open gate, 2976×1984 and 2880×1920, 47.95p to 59.94p (`S7_3kog_2976`, `S6_3kog_2880`)
+- [ ] 4K open gate 4:2:2, 50p and 59.94p (`X422_4K_OG_50p`, `X422_4K_5994p`). Squeezed picture: multiply the sensor width measured from vertical motion by 27/32
+- [ ] 3K open gate 100p (`S12_3kog_100p`)
+- [ ] CinemaScope and other wide modes (`S2` to `S5`, `S9`, `S10`), 2K open gate 120p (`S8_2kog_120p`)
+- [ ] First, for all custom modes: resolve the shared memory at `0x11E5B6000`. The logger's bootstrap is there, and the custom modes write their HEVC tables to the same page. Do not load both until this is solved
+
+**For each mode**
+
+1. Record two or three 30 s clips with IBIS and electronic stabilization off, 18 mm, fast shutter, a detailed still scene, and steady tilting (vertical) or panning (horizontal).
+2. Run `analysis/mode_timing.py` for the start offset, the readout time and the sensor width.
+3. Record a clip with IBIS on, using the new values, and check the sync in Gyroflow.
+4. Add the values to the table of tested modes.
+
+### 待办：尚未映射的视频模式
+
+一个模式测得启动延迟、读出时间和传感器裁切后，才算完成映射。在此之前请关闭 IBIS 并使用 `.GCSV`：用猜测值生成的 `.JSONL` 无法对齐。
+
+**原厂模式**
+
+- [ ] 6K 全开门 23.98p、24p、25p。传感器读出方式很可能与 29.97p 相同，建议从这里开始
+- [ ] 4K UHD 24p、25p、29.97p。读出方式很可能与 23.98p 相同
+- [ ] 4K UHD 47.95p、50p、59.94p（APS-C 裁切）
+- [ ] C4K，全部帧率
+- [ ] 3.3K 4:3（APS-C）
+- [ ] 全高清，包括 100p 和 119.88p
+
+**本仓库的自定义模式**
+
+- [ ] 3K 全开门，2976×1984 与 2880×1920，47.95p 至 59.94p（`S7_3kog_2976`、`S6_3kog_2880`）
+- [ ] 4K 全开门 4:2:2，50p 与 59.94p（`X422_4K_OG_50p`、`X422_4K_5994p`）。画面纵向压缩：由垂直运动测得的传感器宽度需乘以 27/32
+- [ ] 3K 全开门 100p（`S12_3kog_100p`）
+- [ ] CinemaScope 等宽幅模式（`S2` 至 `S5`、`S9`、`S10`），2K 全开门 120p（`S8_2kog_120p`）
+- [ ] 所有自定义模式的前提：解决 `0x11E5B6000` 的内存共用问题。记录器的引导代码位于此处，自定义模式的 HEVC 表也写入同一页。解决之前请勿同时加载
+
+**每个模式的步骤**
+
+1. 关闭 IBIS 和电子防抖，18 mm、高速快门、细节丰富的静止场景，持续俯仰（垂直）或摇摄（水平），录制两到三条 30 秒片段。
+2. 运行 `analysis/mode_timing.py`，得到启动偏移、读出时间和传感器宽度。
+3. 使用新数值，开启 IBIS 录制一条片段，在 Gyroflow 中检查同步。
+4. 将数值加入已测试模式的表格。
+
 ## Files
 
 | Path | What |
