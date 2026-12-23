@@ -98,7 +98,7 @@ class AssemblyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_UNICORN, "unicorn is needed for the arm64 emulator")
 class EmulationTests(unittest.TestCase):
-    def setUp(self, ibis_hz=0, capacity_s=None, **json_kw):
+    def setUp(self, ibis_hz=0, capacity_s=None, raw_files=True, **json_kw):
         from unicorn import Uc, UC_ARCH_ARM64, UC_MODE_ARM, UC_PROT_ALL, UC_HOOK_CODE
         from unicorn import arm64_const as R
         self.X = [getattr(R, f"UC_ARM64_REG_X{i}") for i in range(31)]
@@ -111,7 +111,7 @@ class EmulationTests(unittest.TestCase):
         self.lay = g.layout(ibis_hz, capacity_s)
         self.json_kw = json_kw
         uc.mem_write(g.CODE_ADDR, g.LOGGER_CODE)
-        uc.mem_write(g.CTRL_ADDR, g.build_ctrl(self.lay, rec=REC, readout_ms=json_kw.get("readout_ms")))
+        uc.mem_write(g.CTRL_ADDR, g.build_ctrl(self.lay, rec=REC, readout_ms=json_kw.get("readout_ms"), raw_files=raw_files))
         uc.mem_write(g.JSON_PAGE, g.build_json_page(**json_kw))
         uc.mem_write(g.DRIVE_BYTE, b"a")
         uc.mem_write(g.BIS_GLOBAL, struct.pack("<Q", g.BIS_STRUCT))
@@ -415,6 +415,34 @@ class EmulationTests(unittest.TestCase):
         self.uc.mem_write(g.DRIVE_BYTE, b"b"); self.record(300)
         self.assertEqual((self.st()["recordings_not_logged"], self.st()["waiting"]), (1, []))
 
+    # ---- one file per clip ----
+    def test_only_the_jsonl(self):
+        for hz in (125, 250, 500):
+            self.setUp(ibis_hz=hz, raw_files=False)
+            gy, ib = self.record(1000); self.number(7704); self.live(); self.tick(2)
+            dec = 500 // hz
+            self.assertEqual(self.files, {g.expected_path(103, 7704, "JSONL"): g.expected_jsonl(gy, ib[::dec], dec)})
+            self.assertEqual((self.st()["clips_written"], self.st()["last_written"], self.st()["last_start_measured"]), (1, "P1037704", True))
+
+    def test_raw_files_stay_when_the_start_is_not_measured(self):
+        self.setUp(ibis_hz=250, raw_files=False)
+        for file, n, ms, exts in ((7704, 700, None, ("GCSV", "IBS", "JSONL")), (7705, 100, 475.5, ("GCSV", "IBS")), (7706, 700, 475.5, ("JSONL",))):
+            self.files.clear()
+            self.record(n, ms); self.number(file); self.live(); self.tick(2)
+            self.assertEqual(set(self.files), {g.expected_path(103, file, e) for e in exts})
+        self.setUp(raw_files=False)                                      # no IBIS logging
+        gy, _ = self.record(700); self.number(7704); self.live(); self.tick(2)
+        self.assertEqual(self.files, {g.expected_path(103, 7704): g.expected_gcsv(gy)})
+
+    def test_interrupted_jsonl_is_written_again(self):
+        self.setUp(ibis_hz=250, raw_files=False)
+        gy, ib = self.record(2500); self.number(7704); self.live()
+        self.on_io = lambda *x: self.set_rec(True) if len(self.calls) == 1 else None
+        self.tick(2)
+        self.assertEqual((len(self.calls), self.st()["clips_written"], len(self.st()["waiting"])), (2, 0, 1))
+        self.on_io = lambda *x: None; self.set_rec(False); self.tick(2)
+        self.assertEqual(self.files, {g.expected_path(103, 7704, "JSONL"): g.expected_jsonl(gy, ib[::2], 2)})
+
     # ---- IBIS files ----
     def test_ibis_files(self):
         for hz, kw in ((250, {}), (500, dict(fps="59.94", frame=(3840, 2160), crop=(4128, 2322), readout_ms=14.0)), (125, dict(fps="23.98"))):
@@ -488,11 +516,12 @@ class HostWorkflowTests(unittest.TestCase):
             self.assertEqual(self.get(a, 8), struct.pack("<Q", q))
 
     def test_arm_status_disarm(self):
-        for kw in ({}, dict(ibis_hz=250, readout_ms=25)):
+        for kw in ({}, dict(ibis_hz=250, readout_ms=25), dict(ibis_hz=250, readout_ms=25, raw_files=True)):
             out = g.arm_logger(None, **kw)
             self.assertEqual((out["armed"], out["ibis_hz"]), (True, kw.get("ibis_hz", 0)))
             st = g.logger_status(None)
             self.assertEqual((st["scheduler_hook"], st["live_hook"], st["frame_hook"], st["code_matches"], st["ibis_hz"]), ("armed", "armed", "armed", True, kw.get("ibis_hz", 0)))
+            self.assertEqual(self.get(g.CTRL_ADDR + g.C_RAW, 4), struct.pack("<I", kw.get("raw_files", False)))
             self.assertLess(self.log.index(small.IMU_HOOK_ADDR), len(self.log) - 1 - self.log[::-1].index(g.IBIS_SITE))
             g.disarm_logger(None); self.assertOriginal()
 

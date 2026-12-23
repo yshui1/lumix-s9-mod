@@ -2,6 +2,8 @@
 
 `gyro_logger.py` works on the camera from arming to a stabilized clip (see [README.md](README.md)). It is loaded over the serial console and lost at power-off.
 
+A clip whose first frame was measured now gets only the `.JSONL`; `--raw-files` adds `.GCSV` and `.IBS`. On camera this ran in the SD card pack 1.7, which changes one instruction of the earlier logger; the code here does the same in its own way and has only run in the emulator.
+
 ## Facts to rely on
 
 | Topic | Value |
@@ -17,7 +19,7 @@
 
 ## Next steps
 
-1. **Load from the SD card**, so no cable is needed: works in 6K open gate at 29.97p and 23.98p with the `gyro_ibis_logger` pack for the `latent-venus` repository ([pull request 5](https://github.com/wlxz-v/latent-venus/pull/5)).
+1. **Load from the SD card**, so no cable is needed: works in 6K open gate at 29.97p and 23.98p, and in 6K full height 6:5 at 29.97p, with the `gyro_ibis_logger` pack for the `latent-venus` repository ([pull request 5](https://github.com/wlxz-v/latent-venus/pull/5)).
    Still open there: its other video modes on the camera, and running next to the other SD packs.
 2. **More 6K 29.97p clips with the finished version:** two so far (31 s and 13.5 s), with first-frame detection working and in sync in Gyroflow.
 3. **More modes:** the checklist and the steps for each mode are in the [README](README.md#to-do-video-modes-not-mapped-yet).

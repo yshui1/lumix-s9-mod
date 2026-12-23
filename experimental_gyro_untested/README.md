@@ -2,7 +2,7 @@
 
 Writes a motion file next to every clip, straight from the camera, so Gyroflow can stabilize it **without auto-sync**, with the camera's own IBIS **on or off**.
 
-> **中文摘要**：在机内为每段视频写出 `.GCSV`（陀螺仪）与 `.JSONL`（陀螺仪 + IBIS + 卷帘读出时间），Gyroflow 无需自动同步即可防抖。100% RAM-only，不写 Flash / EEPROM，断电即失效；通过服务模式串口装载。已在 DC-S9 FW 0210 真机验证：6K Open Gate 29.97p / 23.98p 与 4K 23.98p（18 mm）。6K 23.98p 沿用 29.97p 的读出时间，尚未测量。无需串口线的 SD 卡版本见 [latent-venus PR 5](https://github.com/wlxz-v/latent-venus/pull/5)。目录名保留 `untested` 仅为兼容导入路径。
+> **中文摘要**：在机内为每段视频写出一个 `.JSONL`（陀螺仪 + IBIS + 卷帘读出时间；只在写不好 `.JSONL` 时才另写 `.GCSV` / `.IBS`），Gyroflow 无需自动同步即可防抖。100% RAM-only，不写 Flash / EEPROM，断电即失效；通过服务模式串口装载。已在 DC-S9 FW 0210 真机验证：6K Open Gate 29.97p / 23.98p 与 4K 23.98p（18 mm）。6K 23.98p 沿用 29.97p 的读出时间，尚未测量。无需串口线的 SD 卡版本见 [latent-venus PR 5](https://github.com/wlxz-v/latent-venus/pull/5)。目录名保留 `untested` 仅为兼容导入路径。
 
 **Status (2026-12-23):** works on one DC-S9 with FW 0210. RAM only: nothing is written to flash or EEPROM, and switching the camera off removes it.
 The folder keeps its `_untested` name only so imports and links do not break.
@@ -12,21 +12,24 @@ The folder keeps its `_untested` name only so imports and links do not break.
 | 4K UHD 23.98p, full frame | `--fps 23.98 --frame 3840x2160 --crop 5952x3348 --readout-ms 20.3` | Finished version: 6 clips, all aligned |
 | 6K 3:2 open gate 29.97p | `--readout-ms 25` (the other defaults fit) | Finished version: 2 clips, 31 s and 13.5 s (`t0=FRAME0`), in sync in Gyroflow, with the same logger code loaded from the SD card ([latent-venus pull request 5](https://github.com/wlxz-v/latent-venus/pull/5)). Earlier: 3 clips with the version before first-frame detection |
 | 6K 3:2 open gate 23.98p | `--fps 23.98 --readout-ms 25` | Finished version: 2 clips, 10 s and 12.5 s (`t0=FRAME0`), in sync in Gyroflow by eye, also logged from the SD card. For the 10 s clip the JSONL was built on a PC from the camera's log. The 25 ms is carried over from 29.97p, not measured. Arming with these options over serial has not been tried |
+| 6K full height 6:5 (4768×3968) 29.97p, a [custom mode](../experimental_fullheight_untested/README.md) | – | 3 clips, 14 to 19 s, logged by the SD card version with its `MODE=6K65`; the owner reports it working. **Do not arm this serial logger together with the serial full-height modes**: both use `0x11E5B6000` |
 | Anything else | – | Not tested |
 
 To log without a cable, use the SD card version: [latent-venus pull request 5](https://github.com/wlxz-v/latent-venus/pull/5). Its `MODE=6KOG` picks 29.97p or 23.98p by itself.
 
 ## What it writes
 
-Next to each `P1030001.MOV`, in `DCIM\103_PANA`:
+Armed with `--ibis-hz`, **one file** next to each `P1030001.MOV`, in `DCIM\103_PANA`: the `.JSONL`. It holds everything Gyroflow needs. The other two are written only if the first frame of the clip was not measured, or with `--raw-files`. Without `--ibis-hz` the one file is the `.GCSV`.
 
 | File | Contents | Use |
 |---|---|---|
-| `.JSONL` | Gyro, IBIS position and readout time per video frame | **Gyroflow (Omni) 1.3.0**. Needed whenever IBIS was on. Loaded automatically, ahead of the GCSV |
+| `.JSONL` | 500 Hz gyro, IBIS position (8 values per frame) and readout time per video frame | **Gyroflow (Omni) 1.3.0**, IBIS on or off. Loaded automatically, ahead of the GCSV |
 | `.GCSV` | Gyro at 500 Hz | Any Gyroflow. Only for clips shot with **IBIS off**: with IBIS on it makes the picture shakier |
-| `.IBS` | Raw IBIS log | Source data; decode with `ibis_log.py` |
+| `.IBS` | Raw IBIS log at the armed rate | Source data; decode with `ibis_log.py` |
 
-Gyroflow 1.6.3 (NiYien) rejects `.jsonl` files. A lens profile is still needed.
+**Camera status of the one-file output:** tested with the SD card version 1.7 (one 17 s clip). This serial version does the same with its own code, checked in the emulator only.
+
+Gyroflow 1.6.3 (NiYien) rejects `.jsonl` files; for it, arm without `--ibis-hz` and shoot with IBIS off. A lens profile is still needed.
 
 The GCSV's `note` line tells how the start was found: `t0=FRAME0` measured from the first recorded frame; `t0=ESTIMATE` no frame signal, a fixed delay was used; `t0=UNKNOWN` logging did not begin with the clip. Use auto-sync for the last two.
 
@@ -48,6 +51,7 @@ python -X utf8 -m experimental_gyro_untested.gyro_logger --port COM4 disarm
 - Arming takes a few minutes over the serial link and lasts until power-off.
 - **Re-arm after changing the video mode.** Frame rate, frame size, sensor crop and readout time are fixed when arming.
 - Without `--ibis-hz` only the GCSV is written. Then shoot with IBIS off.
+- `--raw-files` also writes `.GCSV` and `.IBS` next to every `.JSONL`. `analysis/mode_timing_ibis.py` and `analysis/make_jsonl.py` need them.
 - Electronic stabilization and Boost must be off: their image shifts are not logged.
 - Clips can be shot back to back. They wait in memory (up to 8) and are written while the camera is not recording. All waiting clips share 247 s (gyro only) or 106 / 148 / 185 s with IBIS at 500 / 250 / 125 Hz.
 - Before switching off, give it time to finish: `status` shows an empty `waiting` list.
@@ -70,7 +74,7 @@ Median frame-to-frame shake left after Gyroflow (Omni), sideways / up-down, in p
 | Scheduler | `0x11CAABE30` | about 1 Hz | When nothing is recording, asks a camera worker task to write the oldest finished clip |
 
 The first frame has to be measured because the delay after the recording flag varies: in 4K 23.98p it moves in half-frame steps (486, 507, 530 ms).
-A recording that starts during a write stops the writer; that clip is written again later. Code is 3.5 KB at `0x11E5B6800`, sample memory `0x11E5C1000..0x11E676000`.
+A recording that starts during a write stops the writer; that clip is written again later. The code is 3.5 KB at `0x11E5B6800`, sample memory `0x11E5C1000..0x11E676000`.
 
 ## Known limits
 
@@ -104,7 +108,7 @@ A mode is mapped once its start delay, readout time and sensor crop have been me
 
 **For each mode**
 
-1. Record two or three 30 s clips with IBIS and electronic stabilization off, 18 mm, fast shutter, a detailed still scene, and steady tilting (vertical) or panning (horizontal).
+1. Arm without `--ibis-hz` (or use `MODE=GCSV` on the SD card) so that a `.GCSV` is written. Record two or three 30 s clips with IBIS and electronic stabilization off, 18 mm, fast shutter, a detailed still scene, and steady tilting (vertical) or panning (horizontal).
 2. Run `analysis/mode_timing.py` for the start offset, the readout time and the sensor width.
 3. Record a clip with IBIS on, using the new values, and check the sync in Gyroflow.
 4. Add the values to the table of tested modes.
@@ -133,7 +137,7 @@ A mode is mapped once its start delay, readout time and sensor crop have been me
 
 **每个模式的步骤**
 
-1. 关闭 IBIS 和电子防抖，18 mm、高速快门、细节丰富的静止场景，持续俯仰（垂直）或摇摄（水平），录制两到三条 30 秒片段。
+1. 不带 `--ibis-hz` 安装（SD 卡版用 `MODE=GCSV`），以便写出 `.GCSV`。关闭 IBIS 和电子防抖，18 mm、高速快门、细节丰富的静止场景，持续俯仰（垂直）或摇摄（水平），录制两到三条 30 秒片段。
 2. 运行 `analysis/mode_timing.py`，得到启动偏移、读出时间和传感器宽度。
 3. 使用新数值，开启 IBIS 录制一条片段，在 Gyroflow 中检查同步。
 4. 将数值加入已测试模式的表格。
