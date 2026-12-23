@@ -1,0 +1,231 @@
+{
+  "gyro_file": "experimental_gyro_untested\\evidence\\com4_combined_gyro.jsonl",
+  "bis_file": "experimental_gyro_untested\\evidence\\com4_combined_bis.jsonl",
+  "gyro_records": 5,
+  "bis_records": 128,
+  "gyro_counts": [
+    501,
+    500,
+    501,
+    500,
+    501
+  ],
+  "gyro_lanes": [
+    "A",
+    "B",
+    "A",
+    "B",
+    "A"
+  ],
+  "gyro_ticks": [
+    74368158900,
+    74392183972,
+    74416206978,
+    74440231004,
+    74464255868
+  ],
+  "bis_first_tick": 74368164576,
+  "bis_last_tick": 74374259872,
+  "bis_after_first_gyro_ms": 0.23650000000000002,
+  "bis_last_after_first_gyro_ms": 254.20716666666664,
+  "next_gyro_after_bis_end_ms": 746.8375000000001,
+  "bis_inside_first_gyro_interval": true,
+  "gyro_interval_ticks": [
+    24025072,
+    24023006,
+    24024026,
+    24024864
+  ],
+  "gyro_interval_ms": [
+    1001.0446666666666,
+    1000.9585833333334,
+    1001.0010833333333,
+    1001.0360000000001
+  ],
+  "gyro_mean_interval_ms": 1001.0100833333333,
+  "bis_interval_mean_ticks": 47994.45669291339,
+  "bis_interval_min_ticks": 46700,
+  "bis_interval_max_ticks": 49330,
+  "bis_interval_mean_us": 1999.7690288713911,
+  "bis_duration_s": 0.2539706666666667,
+  "bis_nonzero": 128,
+  "bis_triples_changed": 127,
+  "bis_ranges_raw": {
+    "bis_x_raw": [
+      140542,
+      466186
+    ],
+    "bis_y_raw": [
+      -6589,
+      17783
+    ],
+    "bis_roll_raw": [
+      -258915,
+      -202088
+    ]
+  },
+  "gyro_norms": [
+    383185
+  ],
+  "bis_norms": [
+    383185
+  ],
+  "normalizer_same_across_streams": true,
+  "first_gyro_snapshot_raw": [
+    466190,
+    17621,
+    -237611
+  ],
+  "first_bis_sample_raw": [
+    466186,
+    17600,
+    -237682
+  ],
+  "first_bis_minus_gyro_snapshot_raw": [
+    -4,
+    -21,
+    -71
+  ],
+  "gyro_meta": {
+    "type": "meta",
+    "format": "S9FULLBATCH1",
+    "state_qword": "0000000200000005",
+    "state_count": 5,
+    "state_latch": 2,
+    "slot_size": 6400,
+    "trigger_threshold_raw": 2097152,
+    "counter_ticks_source": "cntvct_el0 at each captured handler call",
+    "counter_hz_provisional": 24000000,
+    "capture_mode": "simultaneous dual-hook; BIS capture gated on gyro latch",
+    "paired_with": "com4_combined_bis.jsonl in same capture",
+    "rate_record_limit": 128
+  },
+  "bis_trigger": "nonzero full-gyro latch at 0x11E5B7F04",
+  "counter_hz_used": 24000000,
+  "alignment_hypothesis": {
+    "available": true,
+    "status": "timing hypothesis supported by counts and cross-stream correlation; not a hardware per-sample stamp",
+    "timing_hypothesis_supported": true,
+    "count_model_feasible": true,
+    "assumed_gyro_period_ticks": 48000,
+    "assumed_gyro_period_ms": 2.0,
+    "first_bis_sample_ticks_after_T0": 5676,
+    "first_bis_sample_ms_after_T0": 0.23650000000000002,
+    "correlations": {
+      "bis_y_derivative_vs_gyro_pitch": {
+        "pearson_raw_at_lag": {
+          "-1": 0.9118134679528184,
+          "0": 0.956414853585108,
+          "1": 0.9511896326838162
+        },
+        "pearson_linearly_detrended_at_lag0": 0.9696081238009253
+      },
+      "bis_roll_derivative_vs_gyro_roll": {
+        "pearson_raw_at_lag": {
+          "-1": 0.9522907728159552,
+          "0": 0.9866133993810212,
+          "1": 0.9829214168169605
+        },
+        "pearson_linearly_detrended_at_lag0": 0.9399467221738015
+      }
+    },
+    "fractional_peak_timing": {
+      "bis_y_derivative_vs_gyro_pitch": {
+        "peak_correlation": 0.9629617241588073,
+        "gyro_index_offset_samples": 0.4299999999999269,
+        "implied_gyro_first_sample_ticks_after_T0": 26315.99999999649
+      },
+      "bis_roll_derivative_vs_gyro_roll": {
+        "peak_correlation": 0.9895613989577281,
+        "gyro_index_offset_samples": 0.3999999999999275,
+        "implied_gyro_first_sample_ticks_after_T0": 24875.999999996522
+      }
+    },
+    "count_derived_first_sample_phase_ticks": {
+      "feasible_tick_count": 22928,
+      "lower_exclusive": 25072,
+      "upper_inclusive": 48000,
+      "lower_ms": 1.0446666666666666,
+      "upper_ms": 2.0
+    },
+    "consensus_first_sample_ticks_after_T0": 25596,
+    "consensus_first_sample_ms_after_T0": 1.0665,
+    "consensus_first_sample_us_after_T0": 1066.5,
+    "consensus_within_count_bound": true,
+    "correlation_estimates_within_count_bound": false,
+    "correlation_estimates_within_one_search_step_tolerance": true,
+    "correlation_timing_offset_outside_count_bound_ticks": null,
+    "per_batch_grid_assignment": [
+      {
+        "ordinal": 0,
+        "sample_count": 501,
+        "grid_index_first": -501,
+        "grid_index_last": -1,
+        "predicted_first_tick": 74344136496,
+        "predicted_last_tick": 74368136496,
+        "predicted_first_us": 3097672354.0,
+        "predicted_last_us": 3098672354.0
+      },
+      {
+        "ordinal": 1,
+        "sample_count": 500,
+        "grid_index_first": 0,
+        "grid_index_last": 499,
+        "predicted_first_tick": 74368184496,
+        "predicted_last_tick": 74392136496,
+        "predicted_first_us": 3098674354.0,
+        "predicted_last_us": 3099672354.0,
+        "inside_preceding_handler_interval": true,
+        "first_after_previous_handler_ms": 1.0665,
+        "last_before_current_handler_ms": 1.9781666666666666
+      },
+      {
+        "ordinal": 2,
+        "sample_count": 501,
+        "grid_index_first": 500,
+        "grid_index_last": 1000,
+        "predicted_first_tick": 74392184496,
+        "predicted_last_tick": 74416184496,
+        "predicted_first_us": 3099674354.0,
+        "predicted_last_us": 3100674354.0,
+        "inside_preceding_handler_interval": true,
+        "first_after_previous_handler_ms": 0.021833333333333333,
+        "last_before_current_handler_ms": 0.93675
+      },
+      {
+        "ordinal": 3,
+        "sample_count": 500,
+        "grid_index_first": 1001,
+        "grid_index_last": 1500,
+        "predicted_first_tick": 74416232496,
+        "predicted_last_tick": 74440184496,
+        "predicted_first_us": 3100676354.0,
+        "predicted_last_us": 3101674354.0,
+        "inside_preceding_handler_interval": true,
+        "first_after_previous_handler_ms": 1.06325,
+        "last_before_current_handler_ms": 1.9378333333333333
+      },
+      {
+        "ordinal": 4,
+        "sample_count": 501,
+        "grid_index_first": 1501,
+        "grid_index_last": 2001,
+        "predicted_first_tick": 74440232496,
+        "predicted_last_tick": 74464232496,
+        "predicted_first_us": 3101676354.0,
+        "predicted_last_us": 3102676354.0,
+        "inside_preceding_handler_interval": true,
+        "first_after_previous_handler_ms": 0.06216666666666667,
+        "last_before_current_handler_ms": 0.9738333333333334
+      }
+    ],
+    "all_following_batches_predicted_inside_preceding_handler_intervals": true,
+    "formula": "estimated_tick(batch_i, sample_j) = T0 + consensus_delta_ticks + grid_index * 48000",
+    "uncertainty": "phase from two derivative correlations (0.01-sample search step); filter dynamics and period drift not calibrated; validity must be checked on every capture (failed on the recording-shadow run)",
+    "axis_findings": {
+      "bis_y_derivative_matches_gyro_pitch_same_sign": true,
+      "bis_roll_derivative_matches_gyro_roll_same_sign": true,
+      "bis_x_derivative_not_clean": "correlates negatively with gyro_roll and positively with gyro_yaw; possible axis mixing/roll coupling, not claimed as calibrated mapping"
+    }
+  }
+}

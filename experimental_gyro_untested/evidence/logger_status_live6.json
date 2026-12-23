@@ -1,0 +1,73 @@
+{
+  "model": "DC-S9",
+  "version": "0210",
+  "hook_original": false,
+  "hook_armed": true,
+  "tick_hook": "armed",
+  "live_hook": "armed",
+  "code_matches_logger": true,
+  "bootstrap_matches": true,
+  "state": 0,
+  "state_text": "idle",
+  "wait_batches": 2,
+  "settle_batches": 2,
+  "open_retries": 0,
+  "clips_done": 5,
+  "samples": 6550,
+  "capacity": 123562,
+  "seconds": 13.1,
+  "truncated": false,
+  "clip": "P1037736",
+  "last_file": 7736,
+  "start_clip": "P1037735",
+  "name_fallback_plus1": false,
+  "post_ret": 0,
+  "header_ret": 201,
+  "append_err": 0,
+  "bytes_written": 150719,
+  "batches": 13,
+  "bad_ctx": 0,
+  "worker_runs": 8,
+  "rec_signal": {
+    "addr": "0x116aea800",
+    "mask": "0xff",
+    "value": "0x1"
+  },
+  "ticks": {
+    "start": 112301667624,
+    "first_batch": 0,
+    "stop": 112613954332,
+    "rise": 112165100200,
+    "rise_clip": 112165100200
+  },
+  "cut": {
+    "ok": false,
+    "skip_samples": 0,
+    "skip_s": 0.0,
+    "first_batch_samples": 0,
+    "lag_ms": 458.0,
+    "first_batch_after_rise_s": null
+  },
+  "tick": {
+    "calls": 28390,
+    "flushed": true,
+    "signal_now": false,
+    "ring_written": 13358,
+    "ring_after_rise": 120,
+    "ring_frozen": true,
+    "ring_rise_pos": 13239
+  },
+  "path": "a:\\DCIM\\103_PANA\\P1037736.GCSV",
+  "live": {
+    "source": "live",
+    "samples": 6550,
+    "calls": 6550,
+    "capture": "done",
+    "measured_hz": 500.00013360822015,
+    "max_call_gap_ms": 2.095833333333333,
+    "invalid_samples": 0
+  },
+  "ibis": {
+    "enabled": false
+  }
+}

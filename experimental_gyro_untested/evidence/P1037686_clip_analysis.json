@@ -1,0 +1,92 @@
+{
+  "format": "S9_CLIP_INSPECTION1",
+  "file": "P1037686.MOV",
+  "size_bytes": 596244035,
+  "sha256": "3b1908d586e74b4b0ee37212e954684e950004c0186ba3ac6291c91cf7dce000",
+  "container": "QuickTime MOV (panasonic Semi-Pro metadata XML present)",
+  "camera_model": "DC-S9",
+  "lens_model": "LUMIX S 18-40/F4.5-6.3",
+  "focal_length_mm": 18.0,
+  "max_aperture_f_number": 4.5,
+  "exposure_time_s": "1/60",
+  "iso": 4000,
+  "shutter_type": "Mechanical",
+  "image_stabilization": "On, Body-only",
+  "gamma": "V-Log",
+  "gamut": "V-Gamut",
+  "white_balance_kelvin": 4500,
+  "creation_time_utc": "2026-12-21T20:28:22Z",
+  "start_timecode": "13:26:50;15",
+  "streams": [
+    {
+      "index": 0,
+      "type": "video",
+      "codec": "HEVC (h265)",
+      "codec_tag": "hvc1",
+      "width": 5952,
+      "height": 3968,
+      "fps": "30000/1001",
+      "nb_frames": 735,
+      "duration_s": 24.5245,
+      "bit_depth": 10,
+      "chroma": "4:2:0"
+    },
+    {
+      "index": 1,
+      "type": "audio",
+      "codec": "pcm_s24be",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "duration_s": 24.5245
+    },
+    {
+      "index": 2,
+      "type": "data",
+      "codec_tag": "tmcd",
+      "description": "SMPTE timecode track only; not sensor telemetry",
+      "nb_frames": 735,
+      "duration_s": 24.5245
+    }
+  ],
+  "video_timing": {
+    "first_pts_s": 0.0,
+    "last_pts_s": 24.491132666666665,
+    "frame_interval_s": 0.03336666666666667,
+    "all_735_intervals_constant": true,
+    "pict_types": {
+      "I": 49,
+      "P": 686
+    }
+  },
+  "integrity": {
+    "ffmpeg_decode_video_and_audio_exit": 0,
+    "errors": []
+  },
+  "embedded_sensor_data": {
+    "separate_gyro_or_imu_track_present": false,
+    "note": "Only HEVC video, PCM audio, and tmcd timecode data track are exposed. Exiftool shows static Panasonic AccelerometerX/Y/Z metadata tags (4/41/279) but no gyro/angular-velocity time series or telemetry track."
+  },
+  "neighbor_clip": {
+    "name": "P1037685.MOV",
+    "size_bytes": 127627066,
+    "duration_s": 4.5045,
+    "video_frames": 135,
+    "creation_time_utc": "2026-12-21T20:25:18Z",
+    "role": "stock baseline recorded before probe arm (consistent with order/duration)"
+  },
+  "preview_timeline": {
+    "preview_gcsv": "previews/com4_recording_shadow_PREVIEW.gcsv",
+    "preview_relative_time_start": "first captured gyro sample = 0 s",
+    "duration_s": 5.004,
+    "clip_sync_offset_applied": false,
+    "note": "The GCSV has not been shifted to clip time. Clip start and probe sample-zero offset has not been measured."
+  },
+  "exploratory_alignment": {
+    "method": "correlation of frame difference energy at120x80 gray against log gyro magnitude (preview relative time)",
+    "best_constant_clip_minus_gyro_offset_s": 14.66,
+    "pearson_log": 0.646,
+    "split_first_half_corr": 0.029,
+    "split_second_half_corr": 0.768,
+    "status": "speculative only; broad search, split-half inconsistent, scene/autofocus motion confounds; not applied to preview and must not be used as calibrated sync"
+  }
+}

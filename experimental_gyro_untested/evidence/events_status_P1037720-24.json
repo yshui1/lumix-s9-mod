@@ -1,0 +1,62 @@
+{
+  "model": "DC-S9",
+  "version": "0210",
+  "sites": {
+    "Callback1stVSync": "armed",
+    "Callback2ndVSync": "armed",
+    "Rec.notifyFirstVsync": "armed",
+    "Rec.notifySecondVsync": "armed",
+    "EncMov.onEncStart": "armed"
+  },
+  "code_matches": true,
+  "written": 639,
+  "after_rise": 640,
+  "frozen": true,
+  "rise_pos1": 1,
+  "recording_now": true,
+  "flushed": true,
+  "counts": {
+    "Callback1stVSync": 3204,
+    "Callback2ndVSync": 3204,
+    "Rec.notifyFirstVsync": 3204,
+    "Rec.notifySecondVsync": 3204,
+    "EncMov.onEncStart": 5
+  },
+  "t_rise": 74300283944,
+  "enc_start": {
+    "count": 5,
+    "recording": true,
+    "t": 77085670602,
+    "x0": "0x11353d100",
+    "x1": "0x11367d610",
+    "v0": 0,
+    "v1": 0
+  },
+  "clip_starts": [
+    {
+      "t": 74300284398,
+      "skip_limit": 2,
+      "recording": true
+    },
+    {
+      "t": 75039009872,
+      "skip_limit": 2,
+      "recording": true
+    },
+    {
+      "t": 75695282922,
+      "skip_limit": 2,
+      "recording": true
+    },
+    {
+      "t": 76394376384,
+      "skip_limit": 2,
+      "recording": true
+    },
+    {
+      "t": 77059443314,
+      "skip_limit": 2,
+      "recording": true
+    }
+  ]
+}

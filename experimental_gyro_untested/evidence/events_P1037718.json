@@ -1,0 +1,1056 @@
+{
+ "ctrl": {
+  "written": 639,
+  "after_rise": 640,
+  "frozen": true,
+  "rise_pos1": 1,
+  "recording_now": true,
+  "flushed": true,
+  "counts": {
+   "Callback1stVSync": 635,
+   "Callback2ndVSync": 635,
+   "Rec.notifyFirstVsync": 635,
+   "Rec.notifySecondVsync": 635,
+   "EncMov.onEncStart": 1
+  },
+  "t_rise": 13624872404,
+  "enc_start": {
+   "count": 1,
+   "recording": true,
+   "t": 13651073840,
+   "x0": "0x11353d100",
+   "x1": "0x11367d610",
+   "v0": 0,
+   "v1": 0
+  }
+ },
+ "first128": {
+  "events": [
+   {
+    "t": 13624872404,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13624872466,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13624872872,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13624872884,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13625675944,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13625675994,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13625676378,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13625676394,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13626475974,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13626476022,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13626476452,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13626476464,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13627291310,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13627291362,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13627291680,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13627291690,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13628090118,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13628090158,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13628090432,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13628090444,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13628894092,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13628894132,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13628894438,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13628894458,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13629696714,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13629696744,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13629697002,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13629697020,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13630493366,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13630493402,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13630493712,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13630493724,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13631317322,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13631317362,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13631317674,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13631317688,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13632090536,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13632090566,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13632090846,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13632090858,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13632892448,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13632892492,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13632892766,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13632892778,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13633700930,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13633700970,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13633701306,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13633701318,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13634500408,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13634500440,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13634500758,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13634500770,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13635289016,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13635289090,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13635289456,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13635289468,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13636091072,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13636091112,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13636091382,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13636091394,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13636884366,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13636884402,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13636884686,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13636884698,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13637682342,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13637682388,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13637682748,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13637682762,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13638487982,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13638488012,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13638488326,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13638488338,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13639284082,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13639284114,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13639284420,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13639284430,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13640084240,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13640084274,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13640084580,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13640084602,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13640888552,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13640888582,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13640888876,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13640888894,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13641687076,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13641687114,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13641687430,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13641687450,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13642487350,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13642487388,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13642487668,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13642487688,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13643290332,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13643290370,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13643290676,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13643290692,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13644091392,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13644091434,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13644091746,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13644091762,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13644887956,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13644887986,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13644888304,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13644888320,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13645694116,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13645694146,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13645694454,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13645694468,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13646491604,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13646491650,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13646491944,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13646491954,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13647291930,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13647291982,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13647292280,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13647292310,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13648094874,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13648094910,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13648095148,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13648095168,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13648895534,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13648895578,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13648895848,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13648895862,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   },
+   {
+    "t": 13649695030,
+    "site": 1,
+    "name": "Callback2ndVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115152
+   },
+   {
+    "t": 13649695072,
+    "site": 3,
+    "name": "Rec.notifySecondVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813137040
+   },
+   {
+    "t": 13649695342,
+    "site": 0,
+    "name": "Callback1stVSync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813115008
+   },
+   {
+    "t": 13649695364,
+    "site": 2,
+    "name": "Rec.notifyFirstVsync",
+    "rec": true,
+    "x0": 4619228336,
+    "x1": 4813139696
+   }
+  ],
+  "rise_index": 0
+ }
+}

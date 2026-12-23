@@ -118,6 +118,7 @@ lumix-s9-mod/
 │   └── _archive/              # 历史补丁、探针与一次性脚本（禁重跑的部分仅留档）
 ├── archive/                   # 旧版工具/备份/过期包/wip（见 archive/README.md）
 ├── experimental_422_untested/ # 未实测实验分支（保留原位，高风险）
+├── experimental_gyro_untested/ # 机内陀螺仪 + IBIS 记录器（Gyroflow 用；RAM-only，已真机验证 6K 29.97p / 4K 23.98p）
 └── experimental_hfr_120p_untested/
 ```
 
