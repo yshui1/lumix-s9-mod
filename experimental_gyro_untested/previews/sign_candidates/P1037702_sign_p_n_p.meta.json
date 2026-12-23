@@ -1,0 +1,43 @@
+{
+  "format": "S9GYRO_CAL_PREVIEW1",
+  "status": "uncalibrated timed preview candidate; not final",
+  "candidate": "id_sign_p_n_p",
+  "clip": "P1037702.MOV",
+  "clip_offset_s": 21.2145,
+  "first_gcsv_timestamp_us": 0,
+  "lead_zero_samples": 10608,
+  "real_gyro_start_timestamp_us": 21216000,
+  "real_gyro_start_ideal_us": 21215974.833333336,
+  "sample_count": 13111,
+  "real_sample_count": 2503,
+  "sample_interval_us": 2000,
+  "last_gcsv_timestamp_us": 26220000,
+  "clip_feasible_phase_ticks": [
+    32513,
+    38296
+  ],
+  "chosen_phase_delta_ticks_after_T0": 35396,
+  "axis_source_indices_for_gx_gy_gz": [
+    0,
+    1,
+    2
+  ],
+  "axis_signs_for_gx_gy_gz": [
+    1,
+    -1,
+    1
+  ],
+  "axis_names_provisional": [
+    "array0 (old yaw label)",
+    "array1 (old pitch label)",
+    "array2 (old roll label)"
+  ],
+  "gyro_scale_rad_s_per_lsb": 1.7453292519943295e-08,
+  "gain_multiplier_vs_provisional": 1.0,
+  "gyro_scale_assumption": "raw * 1.0 * 1e-6 deg/s provisional",
+  "orientation": "XYZ (raw mapped above; camera frame not yet physically calibrated)",
+  "timing_assumption": "clip-time offset from raw0-vs-horizontal optical-flow correlation; c=21.2145s; residual uncertainty ~tens of ms",
+  "source": "experimental_gyro_untested\\evidence\\com4_oncommand_contRoll_accel_P1037702_gyro.jsonl",
+  "source_sha256": "56d50f2a95cbd5ddd78a2a9e9751692dc5fe7182141cb5dfefb25747506f23a0",
+  "gcsv_sha256": "46c01897d5cebf1f5ddfdceaa0365e8f1eb0c80097919186aad300a95ae0dbe5"
+}

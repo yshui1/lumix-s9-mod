@@ -48,6 +48,7 @@
 | 文件 | 用途 | 状态 |
 |---|---|---|
 | [`mlmode_s9_422_exp.py`](mlmode_s9_422_exp.py) | H.264 10-bit 4:2:2 试验引擎（10 个 `x422_*` 档，复用已验证前 5 层，剥离 HEVC TILE） | ⚠ 探索版 · 未实测，需 `--force` 才能真机安装 |
+| [`mlmode_s9_fullheight_exp.py`](mlmode_s9_fullheight_exp.py) | 6K Open Gate 全高降宽原型（`cs6k_full_43` 5280×3968 / `cs6k_full_65` 4768×3968；6K 宽度立即数地址为推断值） | ⚠ 离线原型 · 未实测；默认 Live View OFF，需 `--force`；见 [`experimental_fullheight_untested/README.md`](../experimental_fullheight_untested/README.md) |
 | [`s9stock.py`](s9stock.py) | 现场自检 | 全库补丁地址并成 union 表逐条读回比对：`scan` 报漂移、`fix --yes` 写回并复验，`[CLEAN]` 才允许装机。FW 区必须 0 漂移；4KiB scratch 区内 0xFFFFFFFF 视为擦除基线，固件开机自用位漂移属正常 |
 | [`audit_timing.py`](audit_timing.py) | 时序审计 | 装 100p/120p 前静态复核 T1–T6：LUT 五槽同 drv、时序行 (drv,fps×100,ptr) 与菜单一致（120p 绝不能写 10000）、pxclk×1000/(hmax×vmax) 与目标帧率差 ≤0.15、vmax/ws5 必须偶数、drv=0x09 全高 vmax≥2068、时序块 16B 对齐 |
 | [`gen_experiment_log.py`](gen_experiment_log.py) | 文档生成 | 从 `data/verified_modes_manifest.json` 生成 `docs/23_实验记录_成功·失败·挂起.md`（成功 / 失败 / 挂起三段 + 二次开发硬约束）。改了 manifest 必须重跑 |

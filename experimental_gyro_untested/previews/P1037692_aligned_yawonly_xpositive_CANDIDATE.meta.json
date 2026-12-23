@@ -1,0 +1,42 @@
+{
+  "format": "S9GYRO_CAL_PREVIEW1",
+  "status": "uncalibrated timed preview candidate; not final",
+  "candidate": "only0_to_x_p",
+  "clip": "P1037692.MOV",
+  "clip_offset_s": 2.772,
+  "first_gcsv_timestamp_us": 0,
+  "lead_zero_samples": 1386,
+  "real_gyro_start_timestamp_us": 2772000,
+  "real_gyro_start_ideal_us": 2772596.25,
+  "sample_count": 3889,
+  "real_sample_count": 2503,
+  "sample_interval_us": 2000,
+  "last_gcsv_timestamp_us": 7776000,
+  "clip_feasible_phase_ticks": [
+    2821,
+    25808
+  ],
+  "chosen_phase_delta_ticks_after_T0": 14310,
+  "axis_source_indices_for_gx_gy_gz": [
+    0,
+    0,
+    0
+  ],
+  "axis_signs_for_gx_gy_gz": [
+    1,
+    0,
+    0
+  ],
+  "axis_names_provisional": [
+    "array0 (old yaw label)",
+    "array1 (old pitch label)",
+    "array2 (old roll label)"
+  ],
+  "gyro_scale_rad_s_per_lsb": 1.7453292519943295e-08,
+  "gyro_scale_assumption": "raw * 1e-6 deg/s provisional",
+  "orientation": "XYZ (raw mapped above; camera frame not yet physically calibrated)",
+  "timing_assumption": "clip-time offset from raw0-vs-horizontal optical-flow correlation; c=2.772s; residual uncertainty ~tens of ms",
+  "source": "experimental_gyro_untested\\evidence\\com4_cal_yaw_ibisoff_retry2_gyro.jsonl",
+  "source_sha256": "5067101eb2521337d48533b0190e0c22dd955de692bdb96693a35a626b02b195",
+  "gcsv_sha256": "0ce11459ef4a041d18b8e3640eef6cb9fd9391178f7cb6995eca3fa52428a3ff"
+}
