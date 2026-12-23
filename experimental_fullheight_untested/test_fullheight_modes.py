@@ -118,8 +118,8 @@ class FullHeightModeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.stock = _base_stock()
         cls.cases = {
-            "cs6k_full_43": (5280, 3968, 2624, 2656, 1440, 1080, 165, 124),
-            "cs6k_full_65": (4768, 3968, 2368, 2400, 1296, 1080, 149, 124),
+            "cs6k_full_43": (5280, 3968, 2688, 2592, 1440, 1080, 165, 124),
+            "cs6k_full_65": (4768, 3968, 2400, 2368, 1296, 1080, 149, 124),
         }
 
     def _compile(self, name, with_lv=False):
@@ -138,6 +138,7 @@ class FullHeightModeTests(unittest.TestCase):
                 self.assertEqual(w % 32, 0)
                 self.assertEqual(w0 % 32, 0)
                 self.assertEqual(w1 % 32, 0)
+                self.assertEqual(w0 % 96, 0)  # seam defect at w0=2624, see _build_fullheight_6k
                 target = 4 / 3 if "43" in name else 6 / 5
                 self.assertLess(abs(w / h - target) / target, 0.0021)
                 self.assertEqual(aw * h, w * ah)

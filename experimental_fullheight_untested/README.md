@@ -1,24 +1,41 @@
-# Full-height 4:3 / 6:5 prototype — offline only, **not camera-tested**
+# Full-height 4:3 / 6:5 prototype — 4:3 recorded at 23.98p, the rest **not camera-tested**
 
 This folder accompanies `tools/mlmode_s9_fullheight_exp.py`. It is an
 experimental attempt to record **full-frame-height** crops at approximately 4:3
 or 6:5 without falling back to the stock APS-C 3328×2496 4:3 mode.
 
-Nothing here is verified on a camera and none of it is in the web activator,
+Only 4:3 at 23.98p has recorded on a camera (see below). None of it is in the web activator,
 `mlmood.py`, or `data/verified_modes_manifest.json`.
 
 ## Candidate modes
 
 | Mode | Output | Ratio | 2-column TILE split | Live-View ratio |
 | --- | --- | --- | --- | --- |
-| `cs6k_full_43` | 5280×3968 | 1.33065:1 (~4:3, 0.20% narrow) | 2624 + 2656 (82 + 83 × 32 px) | 165:124 → 1440×1080 |
-| `cs6k_full_65` | 4768×3968 | 1.20161:1 (~6:5, 0.13% wide) | 2368 + 2400 (74 + 75 × 32 px) | 149:124 → 1296×1080 |
+| `cs6k_full_43` | 5280×3968 | 1.33065:1 (~4:3, 0.20% narrow) | 2688 + 2592 (84 + 81 × 32 px) | 165:124 → 1440×1080 |
+| `cs6k_full_65` | 4768×3968 | 1.20161:1 (~6:5, 0.13% wide) | 2400 + 2368 (75 + 74 × 32 px) | 149:124 → 1296×1080 |
 
 Both keep the full 3968-row height of the stock 6K 3:2 Open Gate. 3968 is not
 divisible by 3 or 5, so exact 4:3 / 6:5 needs a non-integer width. The widths
 above are 32-pixel aligned candidates chosen for the existing 2-column CTU
 layout, not claimed exact ratios. (Exact 4:3 or 6:5 would need e.g. 5280×3960
 or 4752×3960, losing 8 rows; that variant is not implemented.)
+
+## Camera results
+
+- **2026-12-23, `cs6k_full_43`, first split 2624 + 2656, 23.98p, no Live View
+  hooks:** recorded, stopped and played back. `P1037824.MOV` is HEVC Main 10
+  5280×3968, 120 frames, no decode errors. **Defect:** 8 wrong columns at
+  x=2624–2631, and everything to the right is 8 px late. A stock 6K clip has no
+  such seam.
+- The left tile is now a multiple of 96 (2688 and 2400). The packing explanation
+  in the code is a hypothesis.
+- **2026-12-23, `cs6k_full_43`, split 2688 + 2592, 23.98p, no Live View hooks:
+  works.** `P1037825.MOV` is HEVC Main 10 5280×3968, 276 frames (11.5 s), about
+  192 Mbps, no decode errors, no strip or shift at x=2624 or x=2688 in 7 sampled
+  frames. The viewfinder stays 3:2.
+- Not tested yet: 24/25/29.97p, longer clips, `cs6k_full_65`, `--with-lv`, and
+  running together with the gyro logger (both use `0x11E5B6000`; the installer
+  does not check for the logger, so clear it with a battery pull first).
 
 ## What the prototype changes
 

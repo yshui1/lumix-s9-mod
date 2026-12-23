@@ -68,6 +68,12 @@ def _build_fullheight_6k(w: int, h: int, w0: int, w1: int,
         raise ValueError("tile columns %d + %d != %d" % (w0, w1, w))
     if (w % 32) or (w0 % 32) or (w1 % 32):
         raise ValueError("width and both tile columns must be 32-pixel aligned")
+    if w0 % 96:
+        # Camera test 2026-12-23 (P1037824.MOV, w0=2624): the right tile came out
+        # 8 px late, with 8 wrong columns at the seam. Splits that work (3072,
+        # 2976) are multiples of 48; 2624 is not. Probably 10-bit samples packed
+        # 3 per 4 bytes (48 px = 64 bytes). With 32-px CTUs that means 96.
+        raise ValueError("left tile width must be a multiple of 96: %r" % (w0,))
     if h % 32:
         # 3968 = 124 * 32; keeping this guard explicit prevents silent typos.
         raise ValueError("height must be 32-pixel aligned: %r" % (h,))
@@ -124,13 +130,13 @@ MODES = {
         "title": ("[EXP] 6K full-height ~4:3 5280x3968 @ 24/25/29.97p "
                   "(6K Open Gate donor; width-only crop; UNVERIFIED)"),
         "menu": "MOV · 6K (5952x3968) 25p / 24p / 29.97p 10-bit HEVC 4:2:0",
-        "build": lambda lv: _build_fullheight_6k(5280, 3968, 2624, 2656, 1440, 1080, lv),
+        "build": lambda lv: _build_fullheight_6k(5280, 3968, 2688, 2592, 1440, 1080, lv),
     },
     "cs6k_full_65": {
         "title": ("[EXP] 6K full-height ~6:5 4768x3968 @ 24/25/29.97p "
                   "(6K Open Gate donor; width-only crop; UNVERIFIED)"),
         "menu": "MOV · 6K (5952x3968) 25p / 24p / 29.97p 10-bit HEVC 4:2:0",
-        "build": lambda lv: _build_fullheight_6k(4768, 3968, 2368, 2400, 1296, 1080, lv),
+        "build": lambda lv: _build_fullheight_6k(4768, 3968, 2400, 2368, 1296, 1080, lv),
     },
 }
 
