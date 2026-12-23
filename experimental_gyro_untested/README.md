@@ -74,7 +74,7 @@ A recording that starts during a write stops the writer; that clip is written ag
 
 ## To do: video modes not mapped yet
 
-A mode is mapped once its start delay, readout time and sensor crop have been measured. Until then use the `.GCSV` with IBIS off: a `.JSONL` with guessed values will not line up.
+A mode is mapped once its start delay, readout time and sensor crop have been measured. Until then use the `.GCSV` with IBIS off: a `.JSONL` with guessed values will not line up. **This is a plan; none of it has been started.**
 
 **Stock modes**
 
@@ -102,7 +102,7 @@ A mode is mapped once its start delay, readout time and sensor crop have been me
 
 ### 待办：尚未映射的视频模式
 
-一个模式测得启动延迟、读出时间和传感器裁切后，才算完成映射。在此之前请关闭 IBIS 并使用 `.GCSV`：用猜测值生成的 `.JSONL` 无法对齐。
+一个模式测得启动延迟、读出时间和传感器裁切后，才算完成映射。在此之前请关闭 IBIS 并使用 `.GCSV`：用猜测值生成的 `.JSONL` 无法对齐。**以下为计划，尚未开始。**
 
 **原厂模式**
 
