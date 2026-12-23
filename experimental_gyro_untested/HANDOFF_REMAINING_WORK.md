@@ -17,9 +17,9 @@
 
 ## Next steps
 
-1. **Load from the SD card**, so no cable is needed: separate project in the `latent-venus` repository (State 8 loader, `S9AUTO.BIN` plus a data file).
-   Open questions there: choosing the video mode without arming options, living next to the other SD packs, and when after boot the hooks can be installed.
-2. **6K 29.97p with the finished version:** first-frame detection has only run at 23.98p.
+1. **Load from the SD card**, so no cable is needed: works in 6K open gate with the `gyro_ibis_logger` pack for the `latent-venus` repository ([pull request 5](https://github.com/wlxz-v/latent-venus/pull/5)).
+   Still open there: its other video modes on the camera, and running next to the other SD packs.
+2. **More 6K 29.97p clips with the finished version:** one 31 s clip so far, with first-frame detection working and in sync in Gyroflow.
 3. **More modes:** 50p/60p, C4K, APS-C. Shoot an IBIS-off clip with tilts, run `analysis/mode_timing.py`, then add the values to the README table.
 4. **Other focal lengths and zooming.** The IBIS size was only checked at 18 mm. The live focal length is not located; `FLengthX10` in `bis_debug.c`'s CSV is a lead.
 5. **Long clips** (over 45 s): drift, write time, and a recording that interrupts a write halfway.

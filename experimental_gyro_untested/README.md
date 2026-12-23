@@ -10,7 +10,7 @@ The folder keeps its `_untested` name only so imports and links do not break.
 | Video mode (18 mm) | Arm options | On camera |
 |---|---|---|
 | 4K UHD 23.98p, full frame | `--fps 23.98 --frame 3840x2160 --crop 5952x3348 --readout-ms 20.3` | Finished version: 6 clips, all aligned |
-| 6K 3:2 open gate 29.97p | `--readout-ms 25` (the other defaults fit) | 3 clips with the version before first-frame detection; the finished version has not run in this mode |
+| 6K 3:2 open gate 29.97p | `--readout-ms 25` (the other defaults fit) | Finished version: 1 clip of 31 s (`t0=FRAME0`), in sync in Gyroflow, with the same logger code loaded from the SD card ([latent-venus pull request 5](https://github.com/wlxz-v/latent-venus/pull/5)). Earlier: 3 clips with the version before first-frame detection |
 | Anything else | – | Not tested |
 
 ## What it writes
