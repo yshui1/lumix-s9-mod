@@ -4,9 +4,9 @@ import os
 import sys, struct, numpy as np
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from experimental_gyro_untested import tick_anchor_analysis as ta
+from experimental_gyro_untested import optical_flow as of
 A = Path(__file__).parent; F = Path(os.environ.get("S9_CLIPS", "clips")); clip = sys.argv[1]; num, den = map(int, sys.argv[2].split("/")); FPS = num / den; B = 8
-z = np.load(A / f"{clip}_bands.npz"); d, H = z["d"], int(z["H"]); n = len(d); g = ta.load_gcsv(F / f"{clip}.GCSV") * 4096e-6
+z = np.load(A / f"{clip}_bands.npz"); d, H = z["d"], int(z["H"]); n = len(d); g = of.load_gcsv(F / f"{clip}.GCSV") * 4096e-6
 cum = np.vstack([np.zeros(3), np.cumsum(g, 0) * .002]); tg = (np.arange(len(cum)) - .5) * .002
 b = (F / f"{clip}.IBS").read_bytes(); u = lambda o: struct.unpack_from("<I", b, o)[0]; dec, N, lag = u(0x0C), u(0x10), u(0x40) / 24e6
 pos = np.array([struct.unpack_from("<hhh", b, 128 + 8 * i) for i in range(N)]) * .128; pos[:, 2] /= 1000; ti = np.arange(N) * .002 * dec - lag; on = np.ptp(pos) > 0

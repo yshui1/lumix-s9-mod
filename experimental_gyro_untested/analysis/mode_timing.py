@@ -8,7 +8,7 @@ import os
 import sys, numpy as np
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from experimental_gyro_untested import optical_flow as of, tick_anchor_analysis as ta
+from experimental_gyro_untested import optical_flow as of
 A = Path(__file__).parent; F = Path(os.environ.get("S9_CLIPS", "clips")); clip = sys.argv[1]
 num, den = map(int, sys.argv[2].split("/")); FPS = num / den; LIM = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0
 W, B = 960, 8; p = A / f"{clip}_bands.npz"
@@ -31,7 +31,7 @@ if not p.exists():
             m = k & (np.minimum(x[:, 1] * B // H, B - 1) == j)
             if m.sum() >= 5: out[i, j] = np.mean(d[m] - (M[m] - [0, 0, 0]) @ c * 1.0, 0) + np.array([0, H * ((j + .5) / B - .5), 1]) @ c
     np.savez(p, d=out, H=H)
-z = np.load(p); d, H = z["d"], int(z["H"]); n = len(d); g = ta.load_gcsv(F / f"{clip}.GCSV") * 4096e-6
+z = np.load(p); d, H = z["d"], int(z["H"]); n = len(d); g = of.load_gcsv(F / f"{clip}.GCSV") * 4096e-6
 cum = np.vstack([np.zeros(3), np.cumsum(g, 0) * .002]); t = (np.arange(len(cum)) - .5) * .002
 def angle(off): e = np.arange(n + 1) / FPS - off; return np.diff(np.column_stack([np.interp(e, t, cum[:, k], left=np.nan, right=np.nan) for k in range(3)]), axis=0)
 O = np.arange(-.06, .0601, .001); base = angle(0); use = np.isfinite(angle(-.06)).all(1) & np.isfinite(angle(.06)).all(1) & (np.abs(np.nan_to_num(base)).max(1) < LIM)

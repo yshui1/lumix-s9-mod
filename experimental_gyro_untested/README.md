@@ -145,12 +145,13 @@ A mode is mapped once its start delay, readout time and sensor crop have been me
 | `gyro_logger.py` | The logger: camera code (source and assembled bytes), arm / status / disarm, and a PC reference of the exact output |
 | `ibis_log.py` | `.IBS` decoder, also to CSV |
 | `camera_probe.py`, `full_batch_probe.py`, `highrate_bis_probe.py` | Earlier probes; the logger uses their console access, hook addresses and bootstrap |
-| `enc_event_probe.py`, `tick_probe.py`, `fast_gyro_read.py`, `sd_write_probe.py`, `combined_probe.py` | Research tools that found the signals used above |
-| `convert.py`, `rawlog.py`, `preview_export.py`, `demo.py`, `capture_core.py` | Earlier offline format and converter |
-| `optical_flow.py`, `calibration_fit.py`, `ibis_calibration.py`, `tick_anchor_analysis.py`, `vsync_anchor_check.py`, `analysis/` | Measurement scripts. Clips are read from the folder in `S9_CLIPS` (default `clips`). `analysis/mode_timing.py` measures start delay, readout and sensor area of a new video mode from an IBIS-off clip |
-| `tests/`, `evidence/` | Tests and recorded camera data |
+| `enc_event_probe.py` | Event probe; the logger uses parts of it |
+| `optical_flow.py`, `analysis/` | Measurement scripts. Clips are read from the folder in `S9_CLIPS` (default `clips`). `analysis/mode_timing.py` measures start delay, readout and sensor area of a new video mode from an IBIS-off clip |
+| `tests/` | Offline tests of the files above |
 
-Documents: [HANDOFF_REMAINING_WORK.md](HANDOFF_REMAINING_WORK.md) (current state, next steps), [PHASE2_SD_LOGGER_RESEARCH.md](PHASE2_SD_LOGGER_RESEARCH.md) (how everything was found, with evidence), [CALIBRATION_HISTORY.md](CALIBRATION_HISTORY.md), [PROBES_AND_FORMATS.md](PROBES_AND_FORMATS.md), [RESEARCH.md](RESEARCH.md), [ON_CAMERA_TEST_LOG.md](ON_CAMERA_TEST_LOG.md), [ON_CAMERA_TEST_PLAN.md](ON_CAMERA_TEST_PLAN.md).
+Current state and next steps: [HANDOFF_REMAINING_WORK.md](HANDOFF_REMAINING_WORK.md).
+
+The research behind the logger (notes, recorded camera data, earlier probes and converters, and their tests) is not part of this folder. It is kept at [commit `e35216e`](https://github.com/yshui1/lumix-s9-mod/tree/e35216e/experimental_gyro_untested); code comments that name `ON_CAMERA_TEST_LOG.md` or `PHASE2_SD_LOGGER_RESEARCH.md` refer to files there.
 
 ## Tests
 

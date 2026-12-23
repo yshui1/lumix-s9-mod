@@ -31,6 +31,13 @@ def decode_gray(video: Path, width: int = W, height: int = H, ffmpeg: str = "ffm
     return np.frombuffer(data[: n * width * height], np.uint8).reshape(n, height, width)
 
 
+def load_gcsv(path: Path) -> np.ndarray:
+    """Raw gyro columns (N, 3) of a GCSV file."""
+    lines = path.read_text(encoding="ascii").splitlines()
+    start = lines.index("t,gx,gy,gz") + 1
+    return np.array([[float(x) for x in ln.split(",")] for ln in lines[start:]])[:, 1:4]
+
+
 def pair_motion(a: np.ndarray, b: np.ndarray):
     import cv2
     h, w = a.shape
