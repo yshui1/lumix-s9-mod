@@ -2,16 +2,19 @@
 
 Writes a motion file next to every clip, straight from the camera, so Gyroflow can stabilize it **without auto-sync**, with the camera's own IBIS **on or off**.
 
-> **中文摘要**：在机内为每段视频写出 `.GCSV`（陀螺仪）与 `.JSONL`（陀螺仪 + IBIS + 卷帘读出时间），Gyroflow 无需自动同步即可防抖。100% RAM-only，不写 Flash / EEPROM，断电即失效；通过服务模式串口装载。已在 DC-S9 FW 0210 真机验证：6K Open Gate 29.97p 与 4K 23.98p（18 mm）。目录名保留 `untested` 仅为兼容导入路径。
+> **中文摘要**：在机内为每段视频写出 `.GCSV`（陀螺仪）与 `.JSONL`（陀螺仪 + IBIS + 卷帘读出时间），Gyroflow 无需自动同步即可防抖。100% RAM-only，不写 Flash / EEPROM，断电即失效；通过服务模式串口装载。已在 DC-S9 FW 0210 真机验证：6K Open Gate 29.97p / 23.98p 与 4K 23.98p（18 mm）。6K 23.98p 沿用 29.97p 的读出时间，尚未测量。无需串口线的 SD 卡版本见 [latent-venus PR 5](https://github.com/wlxz-v/latent-venus/pull/5)。目录名保留 `untested` 仅为兼容导入路径。
 
-**Status (2026-12-22):** works on one DC-S9 with FW 0210. RAM only: nothing is written to flash or EEPROM, and switching the camera off removes it.
+**Status (2026-12-23):** works on one DC-S9 with FW 0210. RAM only: nothing is written to flash or EEPROM, and switching the camera off removes it.
 The folder keeps its `_untested` name only so imports and links do not break.
 
 | Video mode (18 mm) | Arm options | On camera |
 |---|---|---|
 | 4K UHD 23.98p, full frame | `--fps 23.98 --frame 3840x2160 --crop 5952x3348 --readout-ms 20.3` | Finished version: 6 clips, all aligned |
-| 6K 3:2 open gate 29.97p | `--readout-ms 25` (the other defaults fit) | Finished version: 1 clip of 31 s (`t0=FRAME0`), in sync in Gyroflow, with the same logger code loaded from the SD card ([latent-venus pull request 5](https://github.com/wlxz-v/latent-venus/pull/5)). Earlier: 3 clips with the version before first-frame detection |
+| 6K 3:2 open gate 29.97p | `--readout-ms 25` (the other defaults fit) | Finished version: 2 clips, 31 s and 13.5 s (`t0=FRAME0`), in sync in Gyroflow, with the same logger code loaded from the SD card ([latent-venus pull request 5](https://github.com/wlxz-v/latent-venus/pull/5)). Earlier: 3 clips with the version before first-frame detection |
+| 6K 3:2 open gate 23.98p | `--fps 23.98 --readout-ms 25` | Finished version: 2 clips, 10 s and 12.5 s (`t0=FRAME0`), in sync in Gyroflow by eye, also logged from the SD card. For the 10 s clip the JSONL was built on a PC from the camera's log. The 25 ms is carried over from 29.97p, not measured. Arming with these options over serial has not been tried |
 | Anything else | – | Not tested |
+
+To log without a cable, use the SD card version: [latent-venus pull request 5](https://github.com/wlxz-v/latent-venus/pull/5). Its `MODE=6KOG` picks 29.97p or 23.98p by itself.
 
 ## What it writes
 
@@ -32,7 +35,12 @@ The GCSV's `note` line tells how the start was found: `t0=FRAME0` measured from 
 Needs Windows, Python 3 (developed with 3.13) and the camera in service mode on a serial port (see the repository's main README). From the repository root:
 
 ```powershell
+# 4K UHD 23.98p
 python -X utf8 -m experimental_gyro_untested.gyro_logger --port COM4 arm --ibis-hz 250 --fps 23.98 --frame 3840x2160 --crop 5952x3348 --readout-ms 20.3
+# or 6K open gate 29.97p
+python -X utf8 -m experimental_gyro_untested.gyro_logger --port COM4 arm --ibis-hz 250 --readout-ms 25
+# or 6K open gate 23.98p
+python -X utf8 -m experimental_gyro_untested.gyro_logger --port COM4 arm --ibis-hz 250 --fps 23.98 --readout-ms 25
 python -X utf8 -m experimental_gyro_untested.gyro_logger --port COM4 status
 python -X utf8 -m experimental_gyro_untested.gyro_logger --port COM4 disarm
 ```

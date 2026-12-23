@@ -1,4 +1,4 @@
-# Handoff: in-camera gyro + IBIS logger, state on 2026-12-22
+# Handoff: in-camera gyro + IBIS logger, state on 2026-12-23
 
 `gyro_logger.py` works on the camera from arming to a stabilized clip (see [README.md](README.md)). It is loaded over the serial console and lost at power-off.
 
@@ -12,14 +12,14 @@
 | First frame | centre of capture = first `0x11EE2AEF0` call after the flag - 17.5 ms (6K 29.97p, 4K 23.98p) |
 | Clip number | u16 folder / file at `0x10F825A62/64`; advances about 2 s after a clip ends |
 | Files | `write_file` `0x11CB245C0`, `append_file` `0x11CB24620`, `sprintf` `0x11C337314`, run from a job posted with `0x11CBE9810`. Opening fails while a recording runs or a clip is being closed |
-| Readout | 25 ms in 6K open gate (24.6-24.9 measured), 20.3 ms in 4K UHD 23.98p; both use the full sensor width |
+| Readout | 25 ms in 6K open gate (24.6-24.9 measured at 29.97p; also used at 23.98p, in sync by eye, not measured), 20.3 ms in 4K UHD 23.98p; both use the full sensor width |
 | Free RAM | `0x11E5C0000..0x11E676000` (unreferenced, unchanged by recordings); code at `0x11E5B6000..0x11E5B7F00`, text buffer `0x11E5B8000..0x11E5BF000` |
 
 ## Next steps
 
-1. **Load from the SD card**, so no cable is needed: works in 6K open gate with the `gyro_ibis_logger` pack for the `latent-venus` repository ([pull request 5](https://github.com/wlxz-v/latent-venus/pull/5)).
+1. **Load from the SD card**, so no cable is needed: works in 6K open gate at 29.97p and 23.98p with the `gyro_ibis_logger` pack for the `latent-venus` repository ([pull request 5](https://github.com/wlxz-v/latent-venus/pull/5)).
    Still open there: its other video modes on the camera, and running next to the other SD packs.
-2. **More 6K 29.97p clips with the finished version:** one 31 s clip so far, with first-frame detection working and in sync in Gyroflow.
+2. **More 6K 29.97p clips with the finished version:** two so far (31 s and 13.5 s), with first-frame detection working and in sync in Gyroflow.
 3. **More modes:** the checklist and the steps for each mode are in the [README](README.md#to-do-video-modes-not-mapped-yet).
 4. **Other focal lengths and zooming.** The IBIS size was only checked at 18 mm. The live focal length is not located; `FLengthX10` in `bis_debug.c`'s CSV is a lead.
 5. **Long clips** (over 45 s): drift, write time, and a recording that interrupts a write halfway.
