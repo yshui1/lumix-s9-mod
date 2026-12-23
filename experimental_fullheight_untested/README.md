@@ -157,6 +157,24 @@ Install/restore only one mode at a time and restore before switching candidates.
 `--no-lv` exists on the main engine for historical reasons; this experimental
 script uses the inverse, `--with-lv` (off by default).
 
+## USB remote-control apps stop connecting
+
+LUMIX Flow, LUMIX Tether and OmniCineControl need the camera's PTP identity,
+`04DA:2382`. The commands above need the serial console (`04DA:FFFE`), reached
+through service mode (`04DA:2370`). Neither offers PTP. When you finish:
+
+```powershell
+python -X utf8 tools/usb_mode.py status
+python -X utf8 tools/usb_mode.py restore --confirm
+```
+
+Then follow the printed steps: battery out for 30 s, normal start, **[USB Mode] >
+[PC(Tether)]**. That also removes a mode loaded over serial. The SD card pack
+(`MODE=6K65` in latent-venus) loads in a normal start without the serial console;
+USB live view
+works with that pack loaded (measured 2026-12-23); recording at the same time has not
+been tested.
+
 ## Acceptance criteria for a real PASS
 
 1. Offline `selftest` passes and the camera writes/reads back the plan.
