@@ -90,7 +90,8 @@ A mode is mapped once its start delay, readout time and sensor crop have been me
 
 **Stock modes**
 
-- [ ] 6K open gate 23.98p: in sync by eye on two clips with the 29.97p readout time of 25 ms, logged by the SD pack in https://github.com/wlxz-v/latent-venus/pull/5. Still to do: measure it
+- [x] 6K open gate 23.98p: works, in sync by eye on two clips with the 29.97p readout time of 25 ms, logged by the SD pack in https://github.com/wlxz-v/latent-venus/pull/5
+- [ ] 6K open gate 23.98p: measure the readout time instead of carrying it over from 29.97p
 - [ ] 6K open gate 24.00p and 25p. Probably the same sensor readout as 29.97p
 - [ ] 4K UHD 24p, 25p, 29.97p. Probably the same readout as 23.98p
 - [ ] 4K UHD 47.95p, 50p, 59.94p (APS-C crop)
@@ -119,7 +120,8 @@ A mode is mapped once its start delay, readout time and sensor crop have been me
 
 **原厂模式**
 
-- [ ] 6K 全开门 23.98p：沿用 29.97p 的 25 ms 读出时间，两条片段目测同步，由 https://github.com/wlxz-v/latent-venus/pull/5 的 SD 自启包记录。尚待测量
+- [x] 6K 全开门 23.98p：可用，沿用 29.97p 的 25 ms 读出时间，两条片段目测同步，由 https://github.com/wlxz-v/latent-venus/pull/5 的 SD 自启包记录
+- [ ] 6K 全开门 23.98p：实测读出时间，取代从 29.97p 沿用的数值
 - [ ] 6K 全开门 24.00p 和 25p。传感器读出方式很可能与 29.97p 相同
 - [ ] 4K UHD 24p、25p、29.97p。读出方式很可能与 23.98p 相同
 - [ ] 4K UHD 47.95p、50p、59.94p（APS-C 裁切）
