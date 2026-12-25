@@ -118,6 +118,7 @@ lumix-s9-mod/
 │   └── _archive/              # 历史补丁、探针与一次性脚本（禁重跑的部分仅留档）
 ├── archive/                   # 旧版工具/备份/过期包/wip（见 archive/README.md）
 ├── experimental_422_untested/ # 未实测实验分支（保留原位，高风险）
+├── experimental_usb_liveview_untested/ # USB 实时取景 1440×1080 SD 自启包（真机经 USB 实测 1440×960、30 fps）
 ├── experimental_gyro_untested/ # 机内陀螺仪 + IBIS 记录器（Gyroflow 用；RAM-only，已真机验证 6K 全开门 29.97p / 23.98p、6K 全高 6:5 29.97p、4K 23.98p）
 ├── experimental_fullheight_untested/ # 全高 4:3 / 6:5 实验档（真机已录制 6K 全高 4:3 23.98p、6:5 23.98p / 29.97p 与缩放 4K 6:5 29.97p；47.95p 失败）
 └── experimental_hfr_120p_untested/

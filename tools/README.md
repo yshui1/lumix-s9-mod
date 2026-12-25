@@ -12,6 +12,7 @@
 | [`mlprores.py`](mlprores.py) | 底层传输 | 串口控制台传输封装（`_open_console` / `_dq_bytes` / `_eq_bytes`）与原版 ProRes 派发器 |
 | [`mlconsole.py`](mlconsole.py) | 底层串口 | Windows Win32 串口终端（HJ Shell, 115200 8N1） |
 | [`mlservice.py`](mlservice.py) / [`mlusb.py`](mlusb.py) | 服务模式 | 冷机服务模式 USB (`04DA:2370`) 写 RAM `9340=1` 开启临时串口 |
+| [`usb_mode.py`](usb_mode.py) | USB 模式 | 查看相机当前 USB 身份（`04DA:2382` PTP / `FFFE` 串口 / `2370` 服务模式）；从串口把 `9340` 归零，恢复 LUMIX Flow / OmniCineControl 等 USB 遥控。Show the USB identity; leave serial mode so remote-control apps can connect |
 | [`s9direct.py`](s9direct.py) | **稳定路径入口** | 串口直连注入：`list` / `selftest` / `install --pack {gates,menu,nr0,daily} --dry-run` / `mode <key>` / `status` / `restore --feature all`。逐条等回显下发，发完整段回读比对；不落 SD 卡、不依赖 `script` 解释器。web 端第 2/3 步走同一条通路 |
 | [`mls9txt.py`](mls9txt.py) | 构建器 | 把补丁编译成 shell 命令序列（`build_s0b` / `build_menu` / `build_s1` / `build_mode`），被 `s9direct.py` 与网页载荷共用，补丁字只有一份来源。`build --preset daily|menu|base --mode <key> --all` / `build --merge k1,k2`（多档合并：按地址去重、后档覆盖前档，输出 `S9_MERGE_<N>MODE_<hash>.TXT` 并打印同址冲突明细）/ `build --lowfps`（低帧 3 档）/ `build --x422`（4:2:2 十档，另出互斥合并 `S9AUTO_X422.TXT`）/ `verify` / `list`；产物写到归档目录 `archive/sd_activation/dist_txt_card/`。三套引擎（`mlmode_s9` / `mlmode_s9_lowfps_exp` / `experimental_hfr_120p_untested/tools/mlmode_s9_hfr_exp.py`）按 mode 归属自动选引擎编译 |
 | [`mlbin.py`](mlbin.py) | 容器库 | S9C1 载荷容器格式编码/解码（**已证伪，保留作历史参考**：相机 `script` 是行导向文本解释器，不认二进制容器） |
